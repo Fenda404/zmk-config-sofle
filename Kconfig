@@ -24,3 +24,14 @@ config FENDA_OLED_ANIM
     imply LV_USE_THEME_MONO
     help
       Displays custom Fenda404 Cyberpunk Glitch animation on the 128x32 OLED screen.
+
+config CYBERHUD_OLED_ANIM
+    bool "Fenda404 Cyberpunk HUD Dashboard (128x32)"
+    depends on ZMK_DISPLAY
+    select LV_USE_IMG
+    select LV_OBJ_LABEL
+    select LV_FONT_MONTSERRAT_12
+    select ZMK_WPM
+    imply LV_USE_THEME_MONO
+    help
+      Displays animated Fenda404 Cyberpunk Glitch banner with live BT/USB, Layer, WPM, and Battery%.

@@ -3,6 +3,11 @@ include:
   - board: nice_nano_v2
     shield: sofle_left
     snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_CYBERHUD_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096
+    artifact-name: sofle_left_cyberhud-nice_nano_v2-zmk
+  - board: nice_nano_v2
+    shield: sofle_left
+    snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_FENDA_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096
     artifact-name: sofle_left_fenda404-nice_nano_v2-zmk
   - board: nice_nano_v2
@@ -10,11 +15,6 @@ include:
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_BONGO_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096
     artifact-name: sofle_left_bongo-nice_nano_v2-zmk
-  - board: nice_nano_v2
-    shield: sofle_left
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_CYBERPUNK_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096
-    artifact-name: sofle_left_cyberpunk-nice_nano_v2-zmk
   - board: nice_nano_v2
     shield: sofle_right
     cmake-args: -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_CYBERPUNK_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096

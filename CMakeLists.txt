@@ -18,3 +18,10 @@ if(CONFIG_FENDA_OLED_ANIM)
     src/fenda_status_screen.c
   )
 endif()
+
+if(CONFIG_CYBERHUD_OLED_ANIM)
+  target_sources(app PRIVATE
+    src/hud_banner_frames.c
+    src/cyberhud_status_screen.c
+  )
+endif()
