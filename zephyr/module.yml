@@ -1,0 +1,4 @@
+name: zmk-cyberpunk-oled
+build:
+  cmake: .
+  kconfig: Kconfig

@@ -1,0 +1,7 @@
+config CYBERPUNK_OLED_ANIM
+    bool "Cyberpunk Glitch OLED Animation (128x32)"
+    depends on ZMK_DISPLAY
+    select LV_USE_IMG
+    imply LV_USE_THEME_MONO
+    help
+      Displays the animated Cyberpunk Glitch logo on the 128x32 OLED screen.
