@@ -11,3 +11,10 @@ if(CONFIG_BONGO_OLED_ANIM)
     src/bongo_status_screen.c
   )
 endif()
+
+if(CONFIG_FENDA_OLED_ANIM)
+  target_sources(app PRIVATE
+    src/fenda_frames.c
+    src/fenda_status_screen.c
+  )
+endif()

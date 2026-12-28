@@ -16,3 +16,11 @@ config BONGO_OLED_ANIM
     imply LV_USE_THEME_MONO
     help
       Displays Bongo Cat slapping on every keypress alongside live typed characters and layer name.
+
+config FENDA_OLED_ANIM
+    bool "Fenda404 Cyberpunk Glitch OLED Animation (128x32)"
+    depends on ZMK_DISPLAY
+    select LV_USE_IMG
+    imply LV_USE_THEME_MONO
+    help
+      Displays custom Fenda404 Cyberpunk Glitch animation on the 128x32 OLED screen.
