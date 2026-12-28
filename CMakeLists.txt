@@ -4,3 +4,10 @@ if(CONFIG_CYBERPUNK_OLED_ANIM)
     src/cyberpunk_status_screen.c
   )
 endif()
+
+if(CONFIG_BONGO_OLED_ANIM)
+  target_sources(app PRIVATE
+    src/bongo_frames.c
+    src/bongo_status_screen.c
+  )
+endif()

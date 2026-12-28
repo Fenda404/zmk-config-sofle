@@ -3,17 +3,19 @@ include:
   - board: nice_nano_v2
     shield: sofle_left
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_WIDGET_WPM_STATUS=y
-    artifact-name: sofle_left-nice_nano_v2-zmk
-  - board: nice_nano_v2
-    shield: sofle_right
-    cmake-args: -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_CYBERPUNK_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096
-    artifact-name: sofle_right-nice_nano_v2-zmk
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_BONGO_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096
+    artifact-name: sofle_left_bongo-nice_nano_v2-zmk
   - board: nice_nano_v2
     shield: sofle_left
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_CYBERPUNK_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096
     artifact-name: sofle_left_cyberpunk-nice_nano_v2-zmk
   - board: nice_nano_v2
-    shield: settings_reset
-    artifact-name: settings_reset-nice_nano_v2-zmk
+    shield: sofle_left
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_WIDGET_WPM_STATUS=y
+    artifact-name: sofle_left-nice_nano_v2-zmk
+  - board: nice_nano_v2
+    shield: sofle_right
+    cmake-args: -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DCONFIG_CYBERPUNK_OLED_ANIM=y -DCONFIG_LV_Z_MEM_POOL_SIZE=4096
+    artifact-name: sofle_right-nice_nano_v2-zmk
