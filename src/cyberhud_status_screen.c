@@ -26,12 +26,25 @@
 #include <zmk/endpoints.h>
 #include <zmk/wpm.h>
 
-extern const lv_img_dsc_t hud_banner_0;
+extern const lv_img_dsc_t *const hud_banners[];
+extern const uint8_t hud_banner_count;
 
+/* Battery-friendly variable glitch timing: long crisp holds (2.4s / 2.2s) + 2 fast 90ms glitch bursts */
+static const uint16_t hud_glitch_delays_ms[] = { 2400, 90, 90, 2200, 80, 90 };
+static uint8_t hud_cur_frame = 0;
+
+static lv_obj_t *banner_img = NULL;
 static lv_obj_t *conn_lbl = NULL;
 static lv_obj_t *layer_lbl = NULL;
 static lv_obj_t *wpm_lbl = NULL;
 static lv_obj_t *bat_lbl = NULL;
+
+static void hud_glitch_timer_cb(lv_timer_t *timer) {
+    if (banner_img == NULL) return;
+    hud_cur_frame = (hud_cur_frame + 1) % hud_banner_count;
+    lv_img_set_src(banner_img, hud_banners[hud_cur_frame]);
+    lv_timer_set_period(timer, hud_glitch_delays_ms[hud_cur_frame]);
+}
 
 /* ---------- Output / Bluetooth Widget (Event-Driven) ---------- */
 struct hud_conn_state {
@@ -180,10 +193,12 @@ lv_obj_t *zmk_display_status_screen(void) {
     /* Screen uses ZMK lv_theme_mono default: pure BLACK OLED background (pixels OFF = saves battery!) */
     lv_obj_t *screen = lv_obj_create(NULL);
 
-    /* Top-left: Crisp white-on-black Fenda404 Cyber banner (88x16) */
-    lv_obj_t *banner = lv_img_create(screen);
-    lv_img_set_src(banner, &hud_banner_0);
-    lv_obj_align(banner, LV_ALIGN_TOP_LEFT, 0, 0);
+    /* Top-left: Crisp white-on-black Fenda404 Cyber Glitch banner (88x16) */
+    banner_img = lv_img_create(screen);
+    lv_img_set_src(banner_img, hud_banners[0]);
+    lv_obj_align(banner_img, LV_ALIGN_TOP_LEFT, 0, 0);
+    hud_cur_frame = 0;
+    lv_timer_create(hud_glitch_timer_cb, hud_glitch_delays_ms[0], NULL);
 
     /* Right continuation of the 1px white horizontal cyber divider line (x=88..127, y=15) */
     /* On ZMK SSD1306 lv_theme_mono, lv_color_black() = pixel ON (WHITE)! */
